@@ -1,0 +1,48 @@
+[project]
+name = "pypanelrev"
+version = "1.0.0"
+description = "Reverse the Order of Values of Time Series and Multidimensional Panels (backcasting; rpanelrev and Stata's xtrevu)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "The Economist", email = "29724411+econcz@users.noreply.github.com" }
+]
+keywords = [
+  "time-series",
+  "panel-data",
+  "backcasting",
+  "reverse"
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Information Analysis"
+]
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2"
+]
+
+[project.optional-dependencies]
+statsmodels = ["statsmodels>=0.14"]
+
+[project.urls]
+Homepage = "https://github.com/econcz/pypanelrev"
+"Bug Tracker" = "https://github.com/econcz/pypanelrev/issues"
+Changelog = "https://github.com/econcz/pypanelrev/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["panelrev"]
+
+[tool.setuptools.data-files]
+"share/doc/pypanelrev" = ["CHANGELOG.md"]

@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] – 2026-12-02
+
+The first release: the Python implementation of `panelrev()` of the R package rpanelrev (1.1.0) and of Stata's `xtrevu`. The preparation of version 1.0.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.
+
+### Added
+
+- `panelrev()`, `PanelRevResult` and `PanelRevError`: the reversal of the order of values of variables within every panel of a data frame in long format (new prefixed variables or `replace`), within a subset of the observations (`rows`), with `preestimation`, `estimate` with `formula`, `postestimation`, the predictions `xb`, `residuals` and `stdp` (`predict`, `overwrite`) and the reversal of the outputs back to the original time order (`restore`).
+- A message, once per session, that lags in the estimated model are leads of the original series.
+- Tests against the results of rpanelrev 1.1.0 (R 4.5.3, `lm`) on the Grunfeld data, with statsmodels as the estimator.
+
+### Fixed
+
+- `predict`: for a GLM (statsmodels), `xb` and `stdp` are on the scale of the linear predictor, as R's `predict.glm()` and Stata's `xb`, not the mean response; `residuals` follow.
+
