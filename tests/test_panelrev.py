@@ -94,3 +94,33 @@ def test_prediction_names_not_dimensions():
                        match="Prediction variables cannot be dimension"):
         pr.panelrev(d, "y", ["id", "t"], estimate=smf.ols,
                     formula="rev_y ~ 1", predict={"xb": "t"}, overwrite=True)
+
+
+def test_stdp_with_missing_regressors_as_r():
+    # get_prediction() drops the rows with missing regressors; they get
+    # missing predictions, as in R (lm, predict(se.fit = TRUE))
+    d = pd.DataFrame({"id": [1, 1, 1, 1], "t": [1, 2, 3, 4],
+                      "y": [10.0, 22.0, 29.0, 41.0],
+                      "x": [1.0, 2.0, np.nan, 4.0]})
+    r = pr.panelrev(d, ["y", "x"], ["id", "t"], estimate=smf.ols,
+                    formula="rev_y ~ rev_x", predict=["xb", "stdp"],
+                    restore=True)
+    np.testing.assert_allclose(r["data"]["xb"],
+                               [10.71429, 20.92857, np.nan, 41.35714],
+                               atol=1e-5)
+    np.testing.assert_allclose(r["data"]["stdp"],
+                               [1.1293849, 0.7985957, np.nan, 1.2876969],
+                               atol=1e-7)
+
+
+def test_rows_with_missing_values_as_r():
+    # a missing value in rows counts as False, as NA in R
+    d = pd.DataFrame({"id": [1, 1, 1], "t": [1, 2, 3],
+                      "y": [10.0, 20.0, 30.0]})
+    r = pr.panelrev(d, "y", ["id", "t"], rows=[True, None, True])
+    assert r["data"]["rev_y"].tolist() == [30.0, 20.0, 10.0]
+    r = pr.panelrev(d, "y", ["id", "t"],
+                    rows=pd.array([True, pd.NA, True], dtype="boolean"))
+    assert r["data"]["rev_y"].tolist() == [30.0, 20.0, 10.0]
+    with pytest.raises(pr.PanelRevError):
+        pr.panelrev(d, "y", ["id", "t"], rows=[1, 0, 1])

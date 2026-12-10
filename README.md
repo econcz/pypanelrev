@@ -21,7 +21,7 @@ Version 1.0.0 corresponds to the R package [rpanelrev](https://github.com/econcz
 - [Correspondence with R, Python, Julia and Stata](#correspondence-with-r-python-julia-and-stata)
 - [Limitations](#limitations)
 - [What's New in 1.0.0](#whats-new-in-100)
-- [Citing](#citing) · [Acknowledgements](#acknowledgements) · [License](#license)
+- [Citing](#citing) · [Acknowledgments](#acknowledgments) · [License](#license)
 
 ## Installation
 
@@ -305,7 +305,7 @@ The first release: `panelrev()` of the R package rpanelrev 1.1.0 and Stata's `xt
 
 Bolotov, I. (2026). *pypanelrev: Reverse the Order of Values of Time Series and Multidimensional Panels*. Python package version 1.0.0. <https://github.com/econcz/pypanelrev>
 
-## Acknowledgements
+## Acknowledgments
 
 The port of rpanelrev — code, tests and documentation — was prepared with the assistance of Claude (Anthropic), an AI assistant.
 

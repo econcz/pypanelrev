@@ -15,6 +15,8 @@ The first release: the Python implementation of `panelrev()` of the R package rp
 
 ### Fixed
 
+- `predict = "stdp"` with missing regressors in some rows: statsmodels' `get_prediction()` leaves these rows out, which stopped `panelrev()` with "'predict' did not return one prediction per row"; they now get missing predictions, as in R and Stata (e.g. the first reversed row of a backcast on a lag).
+- `rows` with missing values (a list with `None`, a nullable boolean array): missing values count as `False`, as `NA` in R; under pandas 3 they were rejected.
 - A variable of `predict` may not be a dimension variable, as in Stata's `xtrevu` and R: with `overwrite`, an `xb` named after the time variable replaced it.
 - `predict`: for a GLM (statsmodels), `xb` and `stdp` are on the scale of the linear predictor, as R's `predict.glm()` and Stata's `xb`, not the mean response; `residuals` follow.
 

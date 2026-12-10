@@ -101,12 +101,23 @@ def _predictions(model, data, formula, predictions, overwrite):
                                         "family") else {}
     try:
         if "stdp" in predictions and hasattr(model, "get_prediction"):
-            pr = model.get_prediction(data, **kw)
+            # get_prediction() leaves out the rows with missing regressors;
+            # they get missing predictions, as in R and Stata
+            dd = data.reset_index(drop=True)
+            pr = model.get_prediction(dd, **kw)
             xb = np.asarray(getattr(pr, "predicted_mean", None)
                             if hasattr(pr, "predicted_mean") else
                             pr.predicted, dtype=float)
             se = np.asarray(pr.se_mean if hasattr(pr, "se_mean") else
                             pr.se, dtype=float)
+            labels = getattr(pr, "row_labels", None)
+            if xb.size != len(dd) and labels is not None and                  \
+               len(labels) == xb.size:
+                pos = np.asarray(labels, dtype=int)
+                full_xb = np.full(len(dd), np.nan)
+                full_se = np.full(len(dd), np.nan)
+                full_xb[pos], full_se[pos] = xb, se
+                xb, se = full_xb, full_se
         else:
             xb = np.asarray(model.predict(data, **kw), dtype=float)
             se = None
@@ -244,7 +255,16 @@ def panelrev(data: pd.DataFrame, vars, dimensions=None, replace: bool = False,
         in_subset = np.ones(len(data), dtype=bool)
     else:
         in_subset = data.eval(rows) if isinstance(rows, str) else rows
-        in_subset = pd.Series(in_subset).fillna(False).to_numpy()
+        # missing values count as False, as NA in R
+        sub  = pd.Series(in_subset)
+        miss = sub.isna().to_numpy()
+        vals = sub.to_numpy(dtype=object)
+        if all(isinstance(v, (bool, np.bool_))
+               for v, m in zip(vals, miss) if not m):
+            in_subset = np.array([not m and bool(v)
+                                  for v, m in zip(vals, miss)], dtype=bool)
+        else:
+            in_subset = np.asarray(in_subset)
         if in_subset.dtype != bool or in_subset.size != len(data):
             raise PanelRevError("'rows' must be None, a boolean vector with "
                                 "one element per row of 'data', or an "
