@@ -85,3 +85,12 @@ def test_glm_xb_on_link_scale_as_r():
     np.testing.assert_allclose(r.data["se"], np.sqrt(1 / (8 * .25 * .75)),
                                rtol=1e-5)
     np.testing.assert_allclose(r.data["e"], r.data["rev_y"] - np.log(1 / 3))
+
+
+def test_prediction_names_not_dimensions():
+    d = pd.DataFrame({"id": [1] * 4 + [2] * 4, "t": [1, 2, 3, 4] * 2,
+                      "y": [1, 3, 2, 5, 4, 6, 8, 7]})
+    with pytest.raises(pr.PanelRevError,
+                       match="Prediction variables cannot be dimension"):
+        pr.panelrev(d, "y", ["id", "t"], estimate=smf.ols,
+                    formula="rev_y ~ 1", predict={"xb": "t"}, overwrite=True)

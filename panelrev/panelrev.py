@@ -176,6 +176,30 @@ def panelrev(data: pd.DataFrame, vars, dimensions=None, replace: bool = False,
     Returns
     -------
     PanelRevResult
+
+    Examples
+    --------
+    Example 4 of Stata's xtrevu, on the first three firms of the Grunfeld
+    data (``tests/data/grunfeld.csv`` of the repository):
+
+    >>> import pandas as pd
+    >>> import statsmodels.formula.api as smf
+    >>> import panelrev as pr
+    >>> d = pd.read_csv("tests/data/grunfeld.csv")
+    >>> d = d[d["company"] <= 3]
+
+    xtrevu invest mvalue, prefix(rev_) xb(yhat) residuals(e) stdp(se)
+    restore: regress rev_invest rev_mvalue
+
+    >>> r = pr.panelrev(d, ["invest", "mvalue"], ["company", "year"],
+    ...                 estimate=smf.ols, formula="rev_invest ~ rev_mvalue",
+    ...                 predict={"xb": "yhat", "residuals": "e", "stdp": "se"},
+    ...                 restore=True)  # doctest: +ELLIPSIS
+    panelrev: ...
+    >>> r.model.params.round(4).tolist()
+    [-65.2923, 0.1597]
+    >>> r.data.loc[0, ["yhat", "e", "se"]].astype(float).round(4).tolist()
+    [426.2011, -108.6011, 26.6778]
     """
     global _LEAD_MESSAGE_SHOWN
     if not isinstance(data, pd.DataFrame):
@@ -242,6 +266,10 @@ def panelrev(data: pd.DataFrame, vars, dimensions=None, replace: bool = False,
     predictions = _parse_predict(predict)
     if predictions and estimate is None:
         raise PanelRevError("'predict' requires 'estimate'.")
+    clash = [v for v in predictions.values() if v in dimensions]
+    if clash:
+        raise PanelRevError("Prediction variables cannot be dimension "
+                            "variables: " + ", ".join(clash) + ".")
     output_vars = vars if replace else [prefix + v for v in vars]
     if len(set(output_vars)) != len(output_vars):
         raise PanelRevError("The prefix produces duplicated output variable "

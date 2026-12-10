@@ -11,8 +11,10 @@ The first release: the Python implementation of `panelrev()` of the R package rp
 - `panelrev()`, `PanelRevResult` and `PanelRevError`: the reversal of the order of values of variables within every panel of a data frame in long format (new prefixed variables or `replace`), within a subset of the observations (`rows`), with `preestimation`, `estimate` with `formula`, `postestimation`, the predictions `xb`, `residuals` and `stdp` (`predict`, `overwrite`) and the reversal of the outputs back to the original time order (`restore`).
 - A message, once per session, that lags in the estimated model are leads of the original series.
 - Tests against the results of rpanelrev 1.1.0 (R 4.5.3, `lm`) on the Grunfeld data, with statsmodels as the estimator.
+- The Grunfeld investment data (ten firms) in the test data; the docstring of `panelrev()` and the README reproduce Examples 4 and 5 of the help file of Stata's `xtrevu`, and the README maps its other examples to those of `xtrevu`.
 
 ### Fixed
 
+- A variable of `predict` may not be a dimension variable, as in Stata's `xtrevu` and R: with `overwrite`, an `xb` named after the time variable replaced it.
 - `predict`: for a GLM (statsmodels), `xb` and `stdp` are on the scale of the linear predictor, as R's `predict.glm()` and Stata's `xb`, not the mean response; `residuals` follow.
 
