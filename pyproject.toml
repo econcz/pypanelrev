@@ -1,6 +1,6 @@
 [project]
 name = "pypanelrev"
-version = "1.0.0"
+version = "1.1.0"
 description = "Reverse the Order of Values of Time Series and Multidimensional Panels (backcasting; rpanelrev and Stata's xtrevu)"
 readme = "README.md"
 requires-python = ">=3.11"

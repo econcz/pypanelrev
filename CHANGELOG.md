@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] – 2026-12-02
+## [1.1.0] – 2026-12-11
 
-The first release: the Python implementation of `panelrev()` of the R package rpanelrev (1.1.0) and of Stata's `xtrevu`. The preparation of version 1.0.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.
+The first release: the Python implementation of `panelrev()` of the R package rpanelrev (1.1.0) and of Stata's `xtrevu`. The preparation of version 1.1.0 — code, tests and documentation — was assisted by Claude (Anthropic), an AI assistant.
 
 ### Added
 
